@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Ticket Received - BusConnect</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            color: #1e293b;
+        }
+        .wrapper {
+            width: 100%;
+            padding: 40px 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+        .header {
+            background: linear-gradient(135deg, #2196F3, #1565C0);
+            padding: 40px 20px;
+            text-align: center;
+            color: #ffffff;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .content {
+            padding: 40px;
+        }
+        .content h2 {
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+        .query-summary {
+            background: #f8fafc;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .query-summary h4 {
+            margin: 0 0 10px 0;
+            color: #64748b;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+        .footer {
+            background: #f8fafc;
+            padding: 30px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+        }
+        .btn {
+            display: inline-block;
+            background: #2196F3;
+            color: #ffffff !important;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="container">
+            <div class="header">
+                <h1>BusConnect Support</h1>
+                <div class="badge">Inquiry Received</div>
+            </div>
+            <div class="content">
+                <h2>Hello {{ full_name }},</h2>
+                <p>Thank you for reaching out to us. We've successfully received your inquiry and our support team is currently reviewing it.</p>
+                
+                <div class="query-summary">
+                    <h4>Your Ticket Reference</h4>
+                    <p style="margin-bottom: 5px;"><strong>Subject:</strong> {{ subject }}</p>
+                    <p style="margin: 0; color: #475569; font-style: italic;">"{{ message|truncatewords:20 }}"</p>
+                </div>
+
+                <p>We typically respond to all inquiries within <strong>2-4 business hours</strong>. In the meantime, you can continue exploring your dashboard or check our FAQ section for immediate answers.</p>
+                
+                <div style="text-align: center;">
+                    <a href="http://127.0.0.1:8000/" class="btn">View My Dashboard</a>
+                </div>
+            </div>
+            <div class="footer">
+                <p>&copy; 2026 BusConnect Team. All rights reserved.</p>
+                <p>Ahmedabad, Gujarat, India</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

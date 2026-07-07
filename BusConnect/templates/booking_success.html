@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Success - BusConnect</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="dashboard-body">
+    <nav>
+        <a href="{% url 'index' %}" class="logo" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+            <img src="{% static 'images/logo.jpg' %}" alt="BusConnect">
+            <h1>BusConnect</h1>
+        </a>
+
+        <div class="links">
+            <div class="link"><a href="{% url 'index' %}">Home</a></div>
+            <div class="link"><a href="{% url 'my_bookings' %}">My Bookings</a></div>
+            <div class="link"><a href="{% url 'tickets' %}">Tickets</a></div>
+            <div class="link"><a href="{% url 'support' %}">Support</a></div>
+            <div class="link"><a href="{% url 'wallet_history' %}">Wallet</a></div>
+        </div>
+
+        <div class="buttons">
+            {% if request.session.login %}
+            {% if user_obj %}
+            <div class="wallet-badge" style="display: flex; align-items: center; background: rgba(33, 150, 243, 0.1); border: 1px solid rgba(33, 150, 243, 0.3); padding: 5px 12px; border-radius: 20px; color: #2196F3; font-weight: bold; font-size: 0.9rem; margin-right: 15px;">
+                <span style="margin-right: 5px;">💳</span> ₹{{ user_obj.wallet_balance|floatformat:2 }}
+            </div>
+            {% endif %}
+            <div class="profile-dropdown">
+                <button class="profile-btn" onclick="toggleDropdown()">
+                    {% if user_obj.profile_picture %}
+                        <img src="{{ user_obj.profile_picture.url }}" class="avatar" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover;">
+                    {% else %}
+                        <span class="avatar">{{ request.session.user_name|first|upper }}</span>
+                    {% endif %}
+                    <span class="arrow">▾</span>
+                </button>
+                <div class="dropdown-menu" id="profileDropdown">
+                    <div class="dropdown-header">
+                        {% if user_obj.profile_picture %}
+                            <img src="{{ user_obj.profile_picture.url }}" class="avatar-lg" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        {% else %}
+                            <span class="avatar-lg">{{ request.session.user_name|first|upper }}</span>
+                        {% endif %}
+                        <div>
+                            <p class="user-name">{{ request.session.user_name }}</p>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="{% url 'profile' %}">👤 &nbsp; Profile</a>
+                    <a href="{% url 'wallet_history' %}">💳 &nbsp; Wallet History</a>
+                    <a href="/logout/">🚪 &nbsp; Logout</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <script>
+        function toggleDropdown() {
+            document.getElementById('profileDropdown').classList.toggle('show');
+        }
+        window.addEventListener('click', function (e) {
+            if (!e.target.closest('.profile-dropdown')) {
+                var dropdown = document.getElementById('profileDropdown');
+                if (dropdown) dropdown.classList.remove('show');
+            }
+        });
+    </script>
+
+    <div class="container main-content">
+        <div class="success-header">
+            <div class="success-check">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <h1>Booking Successful!</h1>
+            <p>Your journey is confirmed. Have a safe trip!</p>
+        </div>
+
+        <div class="ticket-card">
+            <div class="ticket-top">
+                <div class="bus-info">
+                    <h3>{{ booking.bus_name }}</h3>
+                    <p class="route">{{ booking.source }} ➔ {{ booking.destination }}</p>
+                </div>
+                <div class="booking-id">
+                    <span>Booking ID / PNR</span>
+                    <strong>#BC{{ booking.id|add:1000 }} / {{ booking.pnr }}</strong>
+                </div>
+            </div>
+            
+            <div class="ticket-details">
+                <div class="detail-group">
+                    <label>Passenger</label>
+                    <p>{{ booking.passenger_name }}</p>
+                </div>
+                <div class="detail-group">
+                    <label>Date & Time</label>
+                    <p>{{ booking.journey_date }} | {{ booking.dep_time }}</p>
+                </div>
+                <div class="detail-group">
+                    <label>Contact Info</label>
+                    <p>{{ booking.passenger_email }}<br>{{ booking.passenger_phone }}</p>
+                </div>
+                <div class="detail-group">
+                    <label>Seat Number</label>
+                    <p>{{ booking.seats }}</p>
+                </div>
+                <div class="detail-group">
+                    <label>Bus Type</label>
+                    <p>Premium AC Sleeper</p>
+                </div>
+            </div>
+
+            <div class="ticket-footer">
+                <div class="fare-info">
+                    <label>Total Fare</label>
+                    <h3>₹{{ booking.price }}</h3>
+                </div>
+                <button class="btn-download" onclick="window.print()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    DOWNLOAD TICKET
+                </button>
+            </div>
+        </div>
+
+        <div class="success-actions">
+            <a href="{% url 'my_bookings' %}" class="btn-view">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                VIEW ALL BOOKINGS
+            </a>
+            <a href="{% url 'index' %}" class="btn-home">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                BACK TO HOME
+            </a>
+        </div>
+    </div>
+</body>
+</html>
+

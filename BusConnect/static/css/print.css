@@ -1,0 +1,78 @@
+/* BusConnect Print Stylesheet */
+/* Targeted for individual ticket printing */
+
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body::before, nav, .gallery-header, .no-tickets, .btn-primary, .stub-action {
+        display: none !important;
+    }
+
+    .tickets-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+    }
+
+    .tickets-grid {
+        display: block !important;
+        gap: 0 !important;
+    }
+
+    .ticket-item {
+        display: none !important;
+    }
+
+    /* Show only the ticket marked for printing */
+    .ticket-item.print-me {
+        display: flex !important;
+        background: white !important;
+        border: 2px solid #333 !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+        transform: none !important;
+        margin: 20px auto !important;
+        page-break-inside: avoid;
+        width: 100% !important;
+        max-width: 800px !important;
+        color: black !important;
+    }
+
+    .ticket-main {
+        border-right: 2px dashed #333 !important;
+        padding: 20px !important;
+    }
+
+    .ticket-main::before, .ticket-main::after {
+        background: white !important;
+        border: 1px solid #333 !important;
+    }
+
+    .bus-brand, .ticket-pnr, .name, .value, .city-box .name {
+        color: black !important;
+    }
+
+    .label {
+        color: #555 !important;
+    }
+
+    .ticket-pnr {
+        background: #f0f0f0 !important;
+        border: 1px solid #ddd !important;
+    }
+
+    .qr-mock {
+        background: white !important;
+        border: 1px solid #eee !important;
+        opacity: 1 !important;
+    }
+
+    .flow-arrow {
+        color: black !important;
+    }
+}

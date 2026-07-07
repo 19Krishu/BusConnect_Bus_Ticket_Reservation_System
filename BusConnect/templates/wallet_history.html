@@ -1,0 +1,273 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet History - BusConnect</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .history-container {
+            margin-top: 120px;
+            margin-bottom: 60px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .history-header {
+            background: linear-gradient(135deg, #1e293b 0%, #111827 100%);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .history-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(33, 150, 243, 0.05));
+            pointer-events: none;
+        }
+
+        .balance-info h2 {
+            color: #94a3b8;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .balance-amount {
+            color: #fff;
+            font-size: 48px;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .history-title {
+            color: #fff;
+            font-size: 22px;
+            margin-bottom: 25px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .transaction-list {
+            background: #111827;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .transaction-item {
+            padding: 24px 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-item:hover {
+            background: rgba(33, 150, 243, 0.05);
+            transform: scale(1.005);
+        }
+
+        .trans-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .icon-debit {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .icon-credit {
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .trans-details p {
+            color: #f1f5f9;
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .trans-details span {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .trans-amount {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .amt-debit {
+            color: #ef4444;
+        }
+
+        .amt-credit {
+            color: #10b981;
+        }
+
+        .empty-state {
+            padding: 80px 40px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .empty-state i {
+            font-size: 56px;
+            margin-bottom: 24px;
+            display: block;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+    <nav class="navbar">
+        <a href="{% url 'index' %}" class="logo" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+            <img src="{% static 'images/logo.jpg' %}" alt="BusConnect">
+            <h1>BusConnect</h1>
+        </a>
+
+        <div class="links">
+            <div class="link"><a href="{% url 'index' %}">Home</a></div>
+            <div class="link"><a href="{% url 'my_bookings' %}">My Bookings</a></div>
+            <div class="link"><a href="{% url 'tickets' %}">Tickets</a></div>
+            <div class="link"><a href="{% url 'support' %}">Support</a></div>
+            <div class="link"><a href="{% url 'wallet_history' %}" style="color: #2196F3;">Wallet</a></div>
+        </div>
+
+        <div class="buttons">
+            {% if request.session.login %}
+            <div class="wallet-badge" style="display: flex; align-items: center; background: rgba(33, 150, 243, 0.15); border: 1px solid rgba(33, 150, 243, 0.4); padding: 6px 16px; border-radius: 50px; color: #2196F3; font-weight: 700; font-size: 0.95rem; margin-right: 15px; box-shadow: 0 2px 10px rgba(33, 150, 243, 0.15);">
+                <span style="margin-right: 8px;">💳</span> ₹{{ user_obj.wallet_balance|floatformat:2 }}
+            </div>
+            <div class="profile-dropdown">
+                <button class="profile-btn" onclick="toggleDropdown()">
+                    {% if user_obj.profile_picture %}
+                        <img src="{{ user_obj.profile_picture.url }}" class="avatar" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+                    {% else %}
+                        <span class="avatar">{{ request.session.user_name|first|upper }}</span>
+                    {% endif %}
+                    <span class="arrow">▾</span>
+                </button>
+                <div class="dropdown-menu" id="profileDropdown">
+                    <div class="dropdown-header">
+                        {% if user_obj.profile_picture %}
+                            <img src="{{ user_obj.profile_picture.url }}" class="avatar-lg" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        {% else %}
+                            <span class="avatar-lg">{{ request.session.user_name|first|upper }}</span>
+                        {% endif %}
+                        <div>
+                            <p class="user-name">{{ request.session.user_name }}</p>
+                        </div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="{% url 'profile' %}">👤 &nbsp; Profile</a>
+                    <a href="{% url 'wallet_history' %}">💳 &nbsp; Wallet History</a>
+                    <a href="/logout/">🚪 &nbsp; Logout</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container history-container">
+        <div class="history-header">
+            <div class="balance-info">
+                <h2>Total Wallet Balance</h2>
+                <div class="balance-amount">₹{{ user_obj.wallet_balance|floatformat:2 }}</div>
+            </div>
+            <div class="header-action">
+                <!-- Could add 'Add Money' button here later -->
+            </div>
+        </div>
+
+        <h3 class="history-title">Transaction History</h3>
+
+        <div class="transaction-list">
+            {% if transactions %}
+                {% for trans in transactions %}
+                <div class="transaction-item">
+                    <div class="trans-icon {% if trans.transaction_type == 'Debit' %}icon-debit{% else %}icon-credit{% endif %}">
+                        {% if trans.transaction_type == 'Debit' %}↑{% else %}↓{% endif %}
+                    </div>
+                    <div class="trans-details">
+                        <p>{{ trans.description }}</p>
+                        <span>{{ trans.timestamp|date:"d M Y, h:i A" }}</span>
+                    </div>
+                    <div class="trans-amount {% if trans.transaction_type == 'Debit' %}amt-debit{% else %}amt-credit{% endif %}">
+                        {% if trans.transaction_type == 'Debit' %}-{% else %}+{% endif %}₹{{ trans.amount }}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <i>💳</i>
+                    <p>No transactions found in your wallet history.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function toggleDropdown() {
+            document.getElementById('profileDropdown').classList.toggle('show');
+        }
+        window.onclick = function(event) {
+            if (!event.target.matches('.profile-btn') && !event.target.matches('.avatar') && !event.target.matches('.arrow')) {
+                var dropdowns = document.getElementsByClassName("dropdown-menu");
+                for (var i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
